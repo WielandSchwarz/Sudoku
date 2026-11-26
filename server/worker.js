@@ -1,6 +1,6 @@
 // Sudoku account sync – Cloudflare Worker with a D1 database bound as "DB".
 // POST /api/login  { name, pin, create }        -> { ok, name, seen, state, stateUpdated }
-// POST /api/save   { name, pin, seen, state, stateUpdated } -> same shape, merged
+// POST /api/save   { name, pin, seen, state, stateUpdated, baseRev? } -> same shape plus rev (and conflict: true when baseRev was out of date)
 // POST /api/top    { game, name? }              -> { ok, rows, me, total }   (Bestenliste der Minispiele, siehe unten)
 // POST /api/score  { game, name, pin, score, hamster } -> same shape as /api/top, after saving the score
 //                  (the board shows the hamster's name; without one the account name)
@@ -52,15 +52,22 @@ function safeEqual(a, b) {
   return r === 0;
 }
 
+// Every accepted save raises the account's version number "rev" by one (kept inside the saved data, no new column needed).
+// A client that sends "baseRev" (the rev it last saw) only overwrites when nobody else saved in between; otherwise the
+// answer carries the newer state with conflict: true, the client merges and saves again. Clients without baseRev keep
+// the old rule (newer device clock wins), so older app versions go on working.
 function merge(stored, incoming) {
   const seen = Array.from(new Set([...(stored.seen || []), ...(Array.isArray(incoming.seen) ? incoming.seen : [])]))
     .filter(x => typeof x === "string" && x.length < 30).slice(0, 200);
-  let state = stored.state || null, stateUpdated = stored.stateUpdated || 0;
+  let state = stored.state || null, stateUpdated = stored.stateUpdated || 0, rev = Number(stored.rev) || 0, conflict = false;
   const inUpdated = Number(incoming.stateUpdated) || 0;
-  if (incoming.state && typeof incoming.state === "object" && inUpdated > stateUpdated) {
-    state = incoming.state; stateUpdated = inUpdated;
+  if (incoming.state && typeof incoming.state === "object") {
+    if (Number.isInteger(incoming.baseRev)) {
+      if (incoming.baseRev === rev) { state = incoming.state; stateUpdated = Math.max(inUpdated, stateUpdated + 1); rev++; }
+      else conflict = true;
+    } else if (inUpdated > stateUpdated) { state = incoming.state; stateUpdated = inUpdated; rev++; }
   }
-  return { seen, state, stateUpdated };
+  return { data: { seen, state, stateUpdated, rev }, conflict };
 }
 
 async function checkAccount(env, row, pin, now) {
@@ -162,7 +169,7 @@ export default {
         if (!body.create) return reply(origin, 404, { ok: false, error: "no_account" });
         const salt = toHex(crypto.getRandomValues(new Uint8Array(16)));
         const hash = await hashPin(body.pin, salt);
-        const data = merge({}, body);
+        const data = merge({}, body).data;
         await env.DB.prepare("INSERT INTO accounts (name_key, display_name, pin_salt, pin_hash, data, updated, created) VALUES (?, ?, ?, ?, ?, ?, ?)")
           .bind(name.key, name.display, salt, hash, JSON.stringify(data), now, now).run();
         return reply(origin, 200, { ok: true, created: true, name: name.display, ...data });
@@ -177,8 +184,8 @@ export default {
     if (!row) return reply(origin, 404, { ok: false, error: "no_account" });
     const err = await checkAccount(env, row, body.pin, now);
     if (err) return reply(origin, err.status, { ok: false, error: err.error, until: err.until });
-    const data = merge(JSON.parse(row.data), body);
+    const m = merge(JSON.parse(row.data), body), data = m.data;
     await env.DB.prepare("UPDATE accounts SET data = ?, updated = ? WHERE name_key = ?").bind(JSON.stringify(data), now, name.key).run();
-    return reply(origin, 200, { ok: true, name: row.display_name, ...data });
+    return reply(origin, 200, { ok: true, name: row.display_name, ...data, conflict: m.conflict || undefined });
   }
 };
