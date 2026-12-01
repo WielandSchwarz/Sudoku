@@ -968,7 +968,7 @@
       fp(festRoom, "f_star", wx + 14, 54, "star");
       if (f === "advent") {
         var cal = xEl("button", "fest advent", festRoom, adventSVG()); cal.style.left = gx(122); cal.style.top = gy(20); cal.style.width = gx(26); cal.setAttribute("aria-label", "Adventskalender");
-        cal.addEventListener("click", openAdvent);
+        cal.addEventListener("click", function (e) { e.stopPropagation(); openAdvent(); });
         var wr = fp(festRoom, "f_wreath" + adventWeek(), 14, 6, "wreath  clk"); wr.addEventListener("click", function () { say(adventWeek() + ". Advent: " + adventWeek() + (adventWeek() > 1 ? " Kerzen brennen." : " Kerze brennt.")); });
       } else {
         var t = xEl("button", "fest xtree", festRoom, svgOf(A.f_xtree + '<g class="xl">' + A.f_xlights + '</g>', 45, 68)); t.style.left = gx(wx - 46); t.style.top = gy(43); t.style.width = gx(45); t.setAttribute("aria-label", "Weihnachtsbaum");

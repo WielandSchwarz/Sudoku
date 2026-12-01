@@ -318,7 +318,7 @@
       [a, b].forEach(function (j) { j.classList.toggle("lit", night); j.addEventListener("click", function () { j.classList.remove("wob"); void j.offsetWidth; j.classList.add("wob"); say("Fröhliches Kürbisfest!"); }); });
     } else if (f === "advent" || f === "weihnachten") {
       fp(festRoom, "f_garland", 175, 6, "garl"); fp(festRoom, "f_garland", -165, 6, "garl");
-      wMove(".advent", 164, 18);
+      wMove(".advent", 5, 22);   // on the free wall above the bookshelf
       [].forEach.call(festRoom.querySelectorAll(".stock"), function (s, i) { s.style.left = gx(-86 + i * 13); s.style.top = gy(24 + (i % 2) * 2); });
       wLights(150, 244, 18, 5); wLights(-92, -22, 18, 5);
       fp(festRoom, "f_candle", 234, 45, "cand");
