@@ -57,7 +57,7 @@
     var d = new Date(), v = (d.getMonth() + 1) * 100 + d.getDate();
     if (v >= 321 && v < 621) return "spring";
     if (v >= 621 && v < 923) return "summer";
-    if (v >= 923 && v < 1221) return "autumn";
+    if (v >= 923 && v < 1201) return "autumn";   // winter from 1 December
     return "winter";
   }
   var SEASON = {
