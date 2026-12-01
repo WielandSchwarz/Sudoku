@@ -4,7 +4,7 @@ from lib import G
 from PIL import Image, ImageDraw, ImageFont
 W, H = 112, 84
 K = '#3a2414'
-HM = json.load(open('ham2.json')); AN = json.load(open('../mock2/animals3.json'))
+HM = json.load(open('ham2.json')); XH = json.load(open('xmas_hat.json')); AN = json.load(open('../mock2/animals3.json'))
 SNOW, SNOW2, SNOW3 = '#ffffff', '#e4eef8', '#c4d4e6'
 SKY, SKY2, SKY3 = '#bfe3f7', '#d4ecfa', '#e6f4fc'
 NIGHT, NIGHT2, NIGHT3 = '#1c2450', '#243064', '#2e3c78'
@@ -26,6 +26,7 @@ def ham(g, cx, bottom, parts, flip=False):
     w, h = HM['size'][parts[0]]
     for k in parts:
         if k in HM['art']: svgblit(g, HM['art'][k], cx - w // 2, bottom - h, flip, w)
+    if parts[0] in ('body', 'back0'): svgblit(g, XH['hat_back' if parts[0] == 'back0' else 'hat'], cx - w // 2, bottom - h)   # the Santa hat, always in December
     return cx - w // 2, bottom - h        # origin of the sprite, for hats and scarves
 def animal(g, k, cx, bottom, flip=False):
     # tails that run into the sprite's edge (fox, squirrel, mouse, hedgehog) get a rounded tip, so nothing looks cut off
@@ -131,6 +132,8 @@ def window(g, x0, y0, w=30, h=26, night_=False):
 
 # ---------------- props on the hamster
 def hat(l, ox, oy, c=RED, c2=RED2, band=CRM):
+    return   # replaced by the Santa hat
+def _knit_hat(l, ox, oy, c=RED, c2=RED2, band=CRM):
     for y in range(3, 10):
         hw = [6, 9, 11, 12, 12, 13, 13][y - 3]
         l.rect(ox + 24 - hw, oy + y, ox + 23 + hw, oy + y, c if (y + 0) % 2 else c2 if y < 6 else c)
@@ -143,6 +146,8 @@ def scarf(l, ox, oy, c=GRN, c2=GRN3):
     l.rect(ox + 30, oy + 30, ox + 34, oy + 39, c); l.rect(ox + 30, oy + 33, ox + 34, oy + 33, c2); l.rect(ox + 30, oy + 36, ox + 34, oy + 36, c2)
     for x in range(ox + 30, ox + 35, 2): l.put(x, oy + 40, c)
 def earmuffs(l, ox, oy, c='#e8706a'):
+    return
+def _earmuffs(l, ox, oy, c='#e8706a'):
     for x in range(ox + 11, ox + 37): l.put(x, oy + 2 + int(abs(x - ox - 24) * .25), '#8a8a96')
     ell(l, ox + 9, oy + 9, 4, 4.5, c); ell(l, ox + 38, oy + 9, 4, 4.5, c)
 def mug(l, x, y, c='#e8f0f8', drink='#8a5030'):
@@ -589,25 +594,28 @@ def p22(g):
     f = G(W, H); zz(f); comp(g, f); comp(g, lay(lambda l: mouse(l, 96, 78, True)))
 @pic("Schneekugel")
 def p23(g):
-    room(g, '#e8d8f0', '#dccce8', 70)
+    room(g, '#e8d8f0', '#dccce8', 64); comp(g, window(g, 8, 8, 28, 24))
     def wall(l):
-        shelf(l, 4, 22, 24, ['book', 'book', 'plant', 'cup']); shelf(l, 86, 22, 24, ['jar', 'book', 'book', 'plant'])
-        frame(l, 6, 34, 14, 12, '#bfe3f7'); l.rect(8, 41, 18, 44, SNOW); frame(l, 92, 34, 14, 12, '#f8e0b0')
-    comp(g, lay(wall))
-    def globe(l):
-        l.poly([(30, 70), (82, 70), (86, 80), (26, 80)], WD); l.rect(26, 78, 86, 80, WD2); l.rect(30, 72, 82, 73, WD3)
-        ell(l, 56, 42, 30, 30, '#d4ecfa')
-        for y in range(54, 72):
-            for x in range(26, 87):
+        shelf(l, 44, 18, 30, ['book', 'book', 'plant', 'cup', 'jar']); frame(l, 92, 8, 14, 12, '#f8e0b0'); ell(l, 99, 14, 3, 3, RED3)
+        l.rect(68, 58, 108, 61, WD); l.rect(72, 61, 74, 80, WD2); l.rect(102, 61, 104, 80, WD2)          # little table
+    comp(g, lay(wall)); flakes(g, 8, 23, (10, 10, 35, 28))
+    def globe(l):      # a snow globe on the table: wooden foot, glass ball, a tiny snowy house and pine inside
+        l.poly([(78, 58), (98, 58), (96, 52), (80, 52)], WD); l.rect(80, 52, 96, 53, WD3)
+        ell(l, 88, 40, 13, 13, '#d4ecfa')
+        for y in range(44, 53):
+            for x in range(75, 102):
                 if l.p[y][x] == '#d4ecfa': l.p[y][x] = SNOW
-        for k in range(6): ell(l, 32 + k * 2, 50 + k, 1.4, 1.6, '#3e6e42')    # tiny pine
+        l.rect(83, 38, 91, 44, '#c86a4a'); l.poly([(81, 38), (87, 33), (93, 38)], SNOW); l.rect(86, 40, 88, 44, '#5a3a22'); l.put(84, 40, YEL); l.put(90, 40, YEL)
+        for k in range(5): l.rect(95 - k // 2, 36 + k * 2, 97 + k // 2, 37 + k * 2, '#3e6e42')
     comp(g, lay(globe))
-    sprite(g, lambda l: ham(l, 56, 64, FACE('happy', 'smile', 'side_l')))
     rnd = random.Random(23)
-    for i in range(26):
-        a = rnd.random() * 6.28; r = rnd.random() * 26
-        g.put(int(56 + math.cos(a) * r), int(38 + math.sin(a) * r * .8), SNOW)
-    for (x, y) in ((40, 20), (41, 20), (40, 21), (42, 19), (39, 22)): g.put(x, y, '#ffffff')
+    for i in range(14):
+        a = rnd.random() * 6.28; r = rnd.random() * 11
+        g.put(int(88 + math.cos(a) * r), int(38 + math.sin(a) * r * .8), SNOW)
+    for (x, y) in ((80, 31), (81, 31), (80, 32)): g.put(x, y, '#ffffff')
+    sparkles(g, [(70, 30), (104, 46)])
+    sprite(g, lambda l: ham(l, 40, 82, FACE('look_r', 'open', 'up')))
+    comp(g, lay(lambda l: mouse(l, 92, 79, True)))
 @pic("Winterfest mit allen")
 def p24(g):
     night(g); moon(g, 98, 9); comp(g, houses(g, 54)); ground_detail(g, 60, 24)

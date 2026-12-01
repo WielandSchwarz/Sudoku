@@ -134,4 +134,12 @@
   };
   openAdvent = advOpen;
   window.__advent = { open: advOpen, door: function (n) { advOpenDoor(n); }, close: advClose };
+  // in the Christmas season (Advent until Christmas) Gaston wears a Santa hat; the captain's cap or the bee suit still win
+  var XMAS_HAT = /*XMASHAT*/;
+  function xmasHatOn() { var f = festival(); return f === "advent" || f === "weihnachten"; }
+  var _x_outfit = outfitPart;
+  outfitPart = function (part) {
+    if ((part === "hat" || part === "hat_back") && xmasHatOn() && !(typeof capOn === "function" && capOn()) && !(typeof beeSuit !== "undefined" && beeSuit)) return XMAS_HAT[part];
+    return _x_outfit(part);
+  };
   try { renderFest(); } catch (e) { }
