@@ -537,3 +537,10 @@
 .adv-cap[hidden] { display: none; }
 .fest.advent .adv-now { animation: adv-now 1s steps(1) infinite; }
 @keyframes adv-now { 50% { opacity: 0; } }
+.adv-pic { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; background: rgba(20, 26, 60, .82); cursor: pointer; }
+.adv-pic[hidden] { display: none; }
+.adv-card { width: 64%; background: #fff8ec; border: 3px solid #3a2414; box-shadow: 0 4px 0 rgba(0,0,0,.35); padding: 6px 6px 7px; display: flex; flex-direction: column; align-items: center; gap: 3px; animation: adv-in .3s steps(3); }
+.adv-card img { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; border: 2px solid #3a2414; }
+.adv-t { margin: 3px 0 0; font-size: .9rem; font-weight: 800; color: #3a2414; }
+.adv-s { margin: 0; font-size: .74rem; font-weight: 600; color: #7a604f; text-align: center; }
+@keyframes adv-in { from { transform: scale(.6); } to { transform: none; } }

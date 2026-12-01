@@ -1,7 +1,8 @@
 
   // ---------------------------------------------------------------- Advent calendar: a snowy wooden house with 24 doors to open
   // Today's door glows; doors of past days that were missed can still be opened, future doors stay shut.
-  var advEl = null, advCv, advC, advCap, advRaf = 0, advAnim = null, advShake = null, advMsgT = 0;
+  var ADV_PICS = /*ADVENTPICS*/;
+  var advEl = null, advPic = null, advCv, advC, advCap, advRaf = 0, advAnim = null, advShake = null, advMsgT = 0;
   var ADV_X0 = 28, ADV_Y0 = 37, ADV_DW = 19, ADV_DH = 19, ADV_SX = 21, ADV_SY = 23;
   var ADV_COL = [["#c8463c", "#a8302a", "#e8706a", "#fff6e0"], ["#3e7a4a", "#2c5a36", "#5a9a62", "#fff6e0"], ["#e8b84a", "#c8922a", "#f6d880", "#3a2414"], ["#3e6a9a", "#2c4e78", "#5a8ac0", "#fff6e0"], ["#f4ead4", "#d8c8a8", "#ffffff", "#3a2414"]];
   var advSnow = []; for (var ai = 0; ai < 46; ai++) advSnow.push({ x: Math.random() * 180, y: Math.random() * 135, v: .15 + Math.random() * .25, d: Math.random() * 6 });
@@ -73,7 +74,7 @@
     for (var n = 1; n <= 24; n++) {
       var p = advDoor(n); if (px < p.x - 1 || px > p.x + ADV_DW + 1 || py < p.y - 1 || py > p.y + ADV_DH + 1) continue;
       var A = advState(), today = advToday();
-      if (A.opened.indexOf(n) >= 0) { var g = A.got[n]; advMsg(g ? "Türchen " + n + ": " + advName(g) : "Türchen " + n + " ist schon offen."); return; }
+      if (A.opened.indexOf(n) >= 0) { var g = A.got[n]; advShowPic(n, g ? "Dazu gab es " + advName(g) + "." : ""); return; }
       if (n > today) { advShake = { n: n, t: performance.now() }; advMsg("Erst am " + n + ". Dezember"); return; }
       advOpenDoor(n); return;
     }
@@ -89,8 +90,15 @@
     A.got[n] = got; advAnim = { n: n, t: performance.now() };
     renderNeeds(); renderFest(); if (window.SudokuSave) window.SudokuSave();
     try { if (typeof moBlip === "function") { moBlip(880, 90); setTimeout(function () { moBlip(1320, 140); }, 260); } } catch (er) { }
-    setTimeout(function () { advMsg("Türchen " + n + ": " + N() + " findet " + what + "."); }, 340);
+    setTimeout(function () { advShowPic(n, N() + " findet " + what + "."); }, 520);
     if (!busy && !s.asleep) act("look", async function () { front({ eyes: "wide", ears: "up", mouth: "open", paws: "up" }); pulse("bighop", 620); await wait(650); front({ eyes: "happy", mouth: "grin", paws: "down", blush: true }); await wait(500); });
+  }
+  // behind every door: a little winter picture of the hamster (and friends), shown big; tap to go back to the calendar
+  function advShowPic(n, sub) {
+    var P = ADV_PICS[n - 1]; if (!P || !advEl) return;
+    if (!advPic) { advPic = xEl("div", "adv-pic", advEl); advPic.addEventListener("click", function (e) { e.stopPropagation(); advPic.hidden = true; }); }
+    advPic.innerHTML = '<div class="adv-card"><img src="' + P.img + '" alt=""><p class="adv-t">' + n + '. ' + P.t + '</p>' + (sub ? '<p class="adv-s">' + sub + '</p>' : "") + '</div>';
+    advPic.hidden = false; advMsg("");
   }
   function advOpen() {
     if (!advEl) {
@@ -104,7 +112,7 @@
     }
     advState(); advEl.hidden = false; advMsg(""); cancelAnimationFrame(advRaf); advRaf = requestAnimationFrame(advDraw);
   }
-  function advClose() { if (advEl) advEl.hidden = true; cancelAnimationFrame(advRaf); advAnim = null; }
+  function advClose() { if (advPic) advPic.hidden = true; if (advEl) advEl.hidden = true; cancelAnimationFrame(advRaf); advAnim = null; }
   // the calendar on the wall: a little wooden house on a string, its 24 tiny doors show what is open; today's door blinks
   adventSVG = function () {
     var A = advState(), today = advToday(), K = "#3a2414", o = "";
