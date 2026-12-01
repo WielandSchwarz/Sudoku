@@ -967,7 +967,7 @@
       fp(festRoom, "f_garland", 5, 6, "garl");
       fp(festRoom, "f_star", wx + 14, 54, "star");
       if (f === "advent") {
-        var cal = xEl("button", "fest advent", festRoom, adventSVG()); cal.style.left = gx(122); cal.style.top = gy(20); cal.style.width = gx(26); cal.setAttribute("aria-label", "Adventskalender");
+        var cal = xEl("button", "fest advent", festRoom, adventSVG()); cal.style.left = gx(122); cal.style.top = gy(20); cal.style.width = gx(24); cal.setAttribute("aria-label", "Adventskalender");
         cal.addEventListener("click", function (e) { e.stopPropagation(); openAdvent(); });
         var wr = fp(festRoom, "f_wreath" + adventWeek(), 14, 6, "wreath  clk"); wr.addEventListener("click", function () { say(adventWeek() + ". Advent: " + adventWeek() + (adventWeek() > 1 ? " Kerzen brennen." : " Kerze brennt.")); });
       } else {

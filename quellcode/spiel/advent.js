@@ -67,7 +67,7 @@
     for (var k = 0; k < 3; k++) { var t = (now / 1400 + k / 3) % 1; aR(Math.round(131 + Math.sin(t * 6) * 2), Math.round(6 - t * 10), 2, 2, "rgba(230,236,245," + (1 - t).toFixed(2) + ")"); }
     advRaf = requestAnimationFrame(advDraw);
   }
-  function advMsg(t) { advCap.textContent = t; advCap.hidden = !t; clearTimeout(advMsgT); if (t) advMsgT = setTimeout(function () { advCap.hidden = true; }, 3200); }
+  function advMsg(t) { if (!advCap) return; advCap.textContent = t; advCap.hidden = !t; clearTimeout(advMsgT); if (t) advMsgT = setTimeout(function () { advCap.hidden = true; }, 3200); }
   function advTap(e) {
     var r = advCv.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * 180, py = (e.clientY - r.top) / r.height * 135;
     for (var n = 1; n <= 24; n++) {
@@ -105,5 +105,25 @@
     advState(); advEl.hidden = false; advMsg(""); cancelAnimationFrame(advRaf); advRaf = requestAnimationFrame(advDraw);
   }
   function advClose() { if (advEl) advEl.hidden = true; cancelAnimationFrame(advRaf); advAnim = null; }
+  // the calendar on the wall: a little wooden house on a string, its 24 tiny doors show what is open; today's door blinks
+  adventSVG = function () {
+    var A = advState(), today = advToday(), K = "#3a2414", o = "";
+    function r(x, y, w, h, c, cls) { o += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"' + (cls ? ' class="' + cls + '"' : "") + '/>'; }
+    r(11, 0, 2, 1, "#a8a8b0");                                                      // nail
+    for (var k = 0; k < 5; k++) { r(10 - k, 1 + k, 1, 1, K); r(13 + k, 1 + k, 1, 1, K); }   // string
+    for (var y = 4; y <= 10; y++) { var hw = Math.round((y - 3) * 11 / 7); r(12 - hw - 1, y, hw * 2 + 2, 1, K); if (y < 10) r(12 - hw, y, hw * 2, 1, y < 7 ? "#ffffff" : "#9a4a30"); }
+    r(11, 6, 2, 2, "#ffd870"); r(11, 3, 2, 1, "#ffd84a");                           // attic window, star on top
+    r(1, 10, 22, 20, K); r(2, 11, 20, 18, "#c87a4a");
+    for (y = 14; y < 29; y += 4) r(2, y - 1, 20, 1, "#b0683c");
+    r(0, 10, 24, 1, "#ffffff");                                                     // snow on the eaves
+    for (var n = 1; n <= 24; n++) {
+      var i = n - 1, x = 3 + (i % 6) * 3, yy = 12 + Math.floor(i / 6) * 4, col = advCol(n);
+      if (A.opened.indexOf(n) >= 0) { r(x, yy, 2, 3, "#5a3a22"); r(x + (n % 2), yy + 1, 1, 1, "#ffd84a"); }
+      else { r(x, yy, 2, 3, col[0]); r(x, yy, 2, 1, col[2]); if (n <= today) r(x, yy, 2, 3, "#ffe08a", "adv-now"); }
+    }
+    r(3, 28, 18, 1, "#3e7a4a"); r(6, 28, 1, 1, "#e2382e"); r(12, 28, 1, 1, "#e2382e"); r(18, 28, 1, 1, "#e2382e");   // garland at the bottom
+    return '<svg viewBox="0 0 24 30" aria-hidden="true" shape-rendering="crispEdges">' + o + '</svg>';
+  };
   openAdvent = advOpen;
   window.__advent = { open: advOpen, door: function (n) { advOpenDoor(n); }, close: advClose };
+  try { renderFest(); } catch (e) { }

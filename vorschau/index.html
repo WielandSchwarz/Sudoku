@@ -917,6 +917,8 @@ body { font-family: var(--f-ui); -webkit-tap-highlight-color: transparent; }
 .adv-x { position: absolute; right: 2%; top: 3%; width: 30px; height: 30px; border: 0; border-radius: 0; background: #fff8ec; color: #3a2414; font-size: 20px; font-weight: 800; line-height: 1; box-shadow: inset 0 0 0 2px #3a2414, 0 2px 0 rgba(0,0,0,.35); cursor: pointer; padding: 0 0 3px; }
 .adv-cap { position: absolute; left: 50%; top: 3%; transform: translateX(-50%); max-width: 90%; background: #fff8ec; border: 2px solid #3a2414; padding: 3px 9px 4px; font-size: .78rem; font-weight: 700; color: #3a2414; text-align: center; box-shadow: 0 2px 0 rgba(0,0,0,.35); pointer-events: none; white-space: nowrap; }
 .adv-cap[hidden] { display: none; }
+.fest.advent .adv-now { animation: adv-now 1s steps(1) infinite; }
+@keyframes adv-now { 50% { opacity: 0; } }
 
 /* needs */
 .needs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
@@ -5823,7 +5825,7 @@ window.__EXTRAS = true;
       fp(festRoom, "f_garland", 5, 6, "garl");
       fp(festRoom, "f_star", wx + 14, 54, "star");
       if (f === "advent") {
-        var cal = xEl("button", "fest advent", festRoom, adventSVG()); cal.style.left = gx(122); cal.style.top = gy(20); cal.style.width = gx(26); cal.setAttribute("aria-label", "Adventskalender");
+        var cal = xEl("button", "fest advent", festRoom, adventSVG()); cal.style.left = gx(122); cal.style.top = gy(20); cal.style.width = gx(24); cal.setAttribute("aria-label", "Adventskalender");
         cal.addEventListener("click", function (e) { e.stopPropagation(); openAdvent(); });
         var wr = fp(festRoom, "f_wreath" + adventWeek(), 14, 6, "wreath  clk"); wr.addEventListener("click", function () { say(adventWeek() + ". Advent: " + adventWeek() + (adventWeek() > 1 ? " Kerzen brennen." : " Kerze brennt.")); });
       } else {
@@ -19916,7 +19918,8 @@ function recolorWallSvg(svg, grund, muster) {
       [a, b].forEach(function (j) { j.classList.toggle("lit", night); j.addEventListener("click", function () { j.classList.remove("wob"); void j.offsetWidth; j.classList.add("wob"); say("Fröhliches Kürbisfest!"); }); });
     } else if (f === "advent" || f === "weihnachten") {
       fp(festRoom, "f_garland", 175, 6, "garl"); fp(festRoom, "f_garland", -165, 6, "garl");
-      wMove(".advent", 5, 22);   // on the free wall above the bookshelf
+      var acal = sh ? sh.top - 33 : -1;   // the calendar hangs above the bookshelf; a tall shelf leaves no room there, then it hangs above the floor lamp
+      if (acal >= 13) wMove(".advent", Math.round(sh.x + sh.w / 2 - 12), acal); else wMove(".advent", 37, 22);
       [].forEach.call(festRoom.querySelectorAll(".stock"), function (s, i) { s.style.left = gx(-86 + i * 13); s.style.top = gy(24 + (i % 2) * 2); });
       wLights(150, 244, 18, 5); wLights(-92, -22, 18, 5);
       fp(festRoom, "f_candle", 234, 45, "cand");
@@ -21074,7 +21077,7 @@ function recolorWallSvg(svg, grund, muster) {
     for (var k = 0; k < 3; k++) { var t = (now / 1400 + k / 3) % 1; aR(Math.round(131 + Math.sin(t * 6) * 2), Math.round(6 - t * 10), 2, 2, "rgba(230,236,245," + (1 - t).toFixed(2) + ")"); }
     advRaf = requestAnimationFrame(advDraw);
   }
-  function advMsg(t) { advCap.textContent = t; advCap.hidden = !t; clearTimeout(advMsgT); if (t) advMsgT = setTimeout(function () { advCap.hidden = true; }, 3200); }
+  function advMsg(t) { if (!advCap) return; advCap.textContent = t; advCap.hidden = !t; clearTimeout(advMsgT); if (t) advMsgT = setTimeout(function () { advCap.hidden = true; }, 3200); }
   function advTap(e) {
     var r = advCv.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * 180, py = (e.clientY - r.top) / r.height * 135;
     for (var n = 1; n <= 24; n++) {
@@ -21112,8 +21115,28 @@ function recolorWallSvg(svg, grund, muster) {
     advState(); advEl.hidden = false; advMsg(""); cancelAnimationFrame(advRaf); advRaf = requestAnimationFrame(advDraw);
   }
   function advClose() { if (advEl) advEl.hidden = true; cancelAnimationFrame(advRaf); advAnim = null; }
+  // the calendar on the wall: a little wooden house on a string, its 24 tiny doors show what is open; today's door blinks
+  adventSVG = function () {
+    var A = advState(), today = advToday(), K = "#3a2414", o = "";
+    function r(x, y, w, h, c, cls) { o += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"' + (cls ? ' class="' + cls + '"' : "") + '/>'; }
+    r(11, 0, 2, 1, "#a8a8b0");                                                      // nail
+    for (var k = 0; k < 5; k++) { r(10 - k, 1 + k, 1, 1, K); r(13 + k, 1 + k, 1, 1, K); }   // string
+    for (var y = 4; y <= 10; y++) { var hw = Math.round((y - 3) * 11 / 7); r(12 - hw - 1, y, hw * 2 + 2, 1, K); if (y < 10) r(12 - hw, y, hw * 2, 1, y < 7 ? "#ffffff" : "#9a4a30"); }
+    r(11, 6, 2, 2, "#ffd870"); r(11, 3, 2, 1, "#ffd84a");                           // attic window, star on top
+    r(1, 10, 22, 20, K); r(2, 11, 20, 18, "#c87a4a");
+    for (y = 14; y < 29; y += 4) r(2, y - 1, 20, 1, "#b0683c");
+    r(0, 10, 24, 1, "#ffffff");                                                     // snow on the eaves
+    for (var n = 1; n <= 24; n++) {
+      var i = n - 1, x = 3 + (i % 6) * 3, yy = 12 + Math.floor(i / 6) * 4, col = advCol(n);
+      if (A.opened.indexOf(n) >= 0) { r(x, yy, 2, 3, "#5a3a22"); r(x + (n % 2), yy + 1, 1, 1, "#ffd84a"); }
+      else { r(x, yy, 2, 3, col[0]); r(x, yy, 2, 1, col[2]); if (n <= today) r(x, yy, 2, 3, "#ffe08a", "adv-now"); }
+    }
+    r(3, 28, 18, 1, "#3e7a4a"); r(6, 28, 1, 1, "#e2382e"); r(12, 28, 1, 1, "#e2382e"); r(18, 28, 1, 1, "#e2382e");   // garland at the bottom
+    return '<svg viewBox="0 0 24 30" aria-hidden="true" shape-rendering="crispEdges">' + o + '</svg>';
+  };
   openAdvent = advOpen;
   window.__advent = { open: advOpen, door: function (n) { advOpenDoor(n); }, close: advClose };
+  try { renderFest(); } catch (e) { }
   // ===================== washing up, new: a big sink full of suds, the right tool for each kind of dirt, little finds under the foam =====================
   // Four pieces per round, one after the other. Each lies big in the soapy water, partly hidden under foam.
   // Wipe the foam away, then clean every spot with the tool it needs: sponge for ketchup, jam and cocoa, brush for burnt and dried-on bits, water for crumbs.

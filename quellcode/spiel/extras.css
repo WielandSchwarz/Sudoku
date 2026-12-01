@@ -535,3 +535,5 @@
 .adv-x { position: absolute; right: 2%; top: 3%; width: 30px; height: 30px; border: 0; border-radius: 0; background: #fff8ec; color: #3a2414; font-size: 20px; font-weight: 800; line-height: 1; box-shadow: inset 0 0 0 2px #3a2414, 0 2px 0 rgba(0,0,0,.35); cursor: pointer; padding: 0 0 3px; }
 .adv-cap { position: absolute; left: 50%; top: 3%; transform: translateX(-50%); max-width: 90%; background: #fff8ec; border: 2px solid #3a2414; padding: 3px 9px 4px; font-size: .78rem; font-weight: 700; color: #3a2414; text-align: center; box-shadow: 0 2px 0 rgba(0,0,0,.35); pointer-events: none; white-space: nowrap; }
 .adv-cap[hidden] { display: none; }
+.fest.advent .adv-now { animation: adv-now 1s steps(1) infinite; }
+@keyframes adv-now { 50% { opacity: 0; } }

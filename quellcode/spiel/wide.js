@@ -318,7 +318,8 @@
       [a, b].forEach(function (j) { j.classList.toggle("lit", night); j.addEventListener("click", function () { j.classList.remove("wob"); void j.offsetWidth; j.classList.add("wob"); say("Fröhliches Kürbisfest!"); }); });
     } else if (f === "advent" || f === "weihnachten") {
       fp(festRoom, "f_garland", 175, 6, "garl"); fp(festRoom, "f_garland", -165, 6, "garl");
-      wMove(".advent", 5, 22);   // on the free wall above the bookshelf
+      var acal = sh ? sh.top - 33 : -1;   // the calendar hangs above the bookshelf; a tall shelf leaves no room there, then it hangs above the floor lamp
+      if (acal >= 13) wMove(".advent", Math.round(sh.x + sh.w / 2 - 12), acal); else wMove(".advent", 37, 22);
       [].forEach.call(festRoom.querySelectorAll(".stock"), function (s, i) { s.style.left = gx(-86 + i * 13); s.style.top = gy(24 + (i % 2) * 2); });
       wLights(150, 244, 18, 5); wLights(-92, -22, 18, 5);
       fp(festRoom, "f_candle", 234, 45, "cand");
