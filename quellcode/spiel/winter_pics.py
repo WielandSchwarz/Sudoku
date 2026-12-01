@@ -408,7 +408,20 @@ def p11(g):
             for k in range(h): hw = (k * 5) // h; l.rect(x - hw, 56 - h + k, x + hw, 56 - h + k, '#1a2a3a')
         l.poly([(60, 64), (70, 52), (80, 64)], '#c8463c'); l.rect(68, 58, 72, 64, '#ffd870')      # little tent
     comp(g, lay(sil)); ground_detail(g, 64, 11)
-    sprite(g, lambda l: animal(l, 'owl', 90, 80))
+    def owl_back(l):   # the owl seen from behind, looking up at the lights too
+        cx, b = 88, 80
+        B, B2, B3 = '#8a6440', '#6a4a2c', '#a8845a'
+        ell(l, cx, b - 14, 14, 14.5, B)                                          # round body
+        for side in (-1, 1): ell(l, cx + side * 9, b - 13, 6.5, 12, B2); ell(l, cx + side * 9, b - 15, 5, 9, '#7a5634')   # folded wings
+        for y in range(b - 22, b - 4, 4):
+            for side in (-1, 1): l.put(cx + side * 9, y, B2); l.put(cx + side * 10, y + 1, B2)
+        ell(l, cx, b - 32, 12, 10, B)                                            # head, a little wider than tall
+        l.poly([(cx - 11, b - 36), (cx - 10, b - 45), (cx - 5, b - 40)], B); l.poly([(cx + 11, b - 36), (cx + 10, b - 45), (cx + 5, b - 40)], B)   # ear tufts
+        l.rect(cx - 6, b - 41, cx + 6, b - 41, B3)
+        for (x, y) in ((cx - 5, b - 36), (cx + 1, b - 37), (cx - 2, b - 31), (cx + 4, b - 32), (cx - 6, b - 27), (cx + 2, b - 26), (cx - 2, b - 18), (cx + 1, b - 10)):
+            l.put(x, y, B2); l.put(x + 1, y + 1, B2); l.put(x + 2, y, B2)            # little V-shaped feather marks
+        l.poly([(cx - 4, b - 1), (cx + 4, b - 1), (cx + 2, b + 2), (cx - 2, b + 2)], B2)   # tail tip
+    comp(g, lay(owl_back))
     sprite(g, lambda l: ham(l, 38, 82, ['back0']))
     def h2(l): ox, oy = 38 - 24, 82 - 52; hat(l, ox, oy + 2, BLU, BLU2)
     comp(g, lay(h2))
