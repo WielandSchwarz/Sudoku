@@ -326,9 +326,9 @@
       if (f === "weihnachten") fp(festRoom, "f_candle", 214, 45, "cand");
       // the gingerbread house stands on top of the shelf, whatever shelf it is
       var gi = festRoom.querySelector(".ginger"); if (gi) { if (sh && sh.top - 17 >= 20) { gi.style.left = gx(sh.x + sh.w / 2 - 10); gi.style.top = gy(sh.top - 17); } else { gi.style.left = gx(218); gi.style.top = gy(37); } }   // a tall shelf reaches the garland: then it stands on the window bench
-      // the Advent wreath now lies on the window bench, between the pink and the blue cushion
+      // no Advent wreath in the wide room (it only fit the old narrow room)
       var ow = festRoom.querySelector(".wreath"); if (ow) ow.remove();
-      if (f === "advent") {
+      if (false) {
         var wk = adventWeek(), wr = xEl("button", "fest wreath-lie", festRoom, '<svg viewBox="0 -5 34 18" aria-hidden="true">' + wAdventWreath(wk) + '</svg>');
         wr.type = "button"; wr.setAttribute("aria-label", "Adventskranz"); wr.style.left = gx(-35); wr.style.top = gy(84); wr.style.width = gx(34);
         wr.addEventListener("click", function () { say(wk + ". Advent: " + wk + (wk > 1 ? " Kerzen brennen." : " Kerze brennt.")); });
