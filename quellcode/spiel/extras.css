@@ -544,3 +544,7 @@
 .adv-t { margin: 3px 0 0; font-size: .9rem; font-weight: 800; color: #3a2414; }
 .adv-s { margin: 0; font-size: .74rem; font-weight: 600; color: #7a604f; text-align: center; }
 @keyframes adv-in { from { transform: scale(.6); } to { transform: none; } }
+.xt-room { position: absolute; z-index: 3; padding: 0; border: 0; background: none; cursor: pointer; }
+.xt-room[hidden] { display: none; }
+.xt-room canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
+.xt-cv { touch-action: none; }

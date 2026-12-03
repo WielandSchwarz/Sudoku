@@ -90,7 +90,8 @@
     A.got[n] = got; advAnim = { n: n, t: performance.now() };
     renderNeeds(); renderFest(); if (window.SudokuSave) window.SudokuSave();
     try { if (typeof moBlip === "function") { moBlip(880, 90); setTimeout(function () { moBlip(1320, 140); }, 260); } } catch (er) { }
-    setTimeout(function () { advShowPic(n, N() + " findet " + what + "."); }, 520);
+    var orn = typeof xtGift === "function" ? xtGift() : "";
+    setTimeout(function () { advShowPic(n, N() + " findet " + what + "." + (orn ? " Neu für den Baum: " + orn + "." : "")); }, 520);
     if (!busy && !s.asleep) act("look", async function () { front({ eyes: "wide", ears: "up", mouth: "open", paws: "up" }); pulse("bighop", 620); await wait(650); front({ eyes: "happy", mouth: "grin", paws: "down", blush: true }); await wait(500); });
   }
   // behind every door: a little winter picture of the hamster (and friends), shown big; tap to go back to the calendar
