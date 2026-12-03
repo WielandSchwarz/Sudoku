@@ -21182,7 +21182,12 @@ function recolorWallSvg(svg, grund, muster) {
   function xtState() {
     var y = new Date().getFullYear();
     if (!garden.xtree || garden.xtree.year !== y) garden.xtree = { year: y, hooks: {}, star: false, lights: true, own: { star: 1, red: 3, gold: 3, blue: 2, straw: 2, candle: 2 }, done: false };
-    return garden.xtree;
+    var X = garden.xtree;
+    if (!X.more) {   // one more of every kind and ten candles to start with (also for trees that already exist)
+      XT_KINDS.forEach(function (k) { if (k !== "star") X.own[k] = (X.own[k] || 0) + 1; });
+      X.own.candle = Math.max(X.own.candle, 10); X.more = true;
+    }
+    return X;
   }
   function xtFree(k) { var X = xtState(), used = 0; Object.keys(X.hooks).forEach(function (i) { if (X.hooks[i] === k) used++; }); if (k === "star") used = X.star ? 1 : 0; return (X.own[k] || 0) - used; }
   function xtTrayKinds() { return XT_KINDS.filter(function (k) { return (xtState().own[k] || 0) > 0; }); }
@@ -21231,7 +21236,7 @@ function recolorWallSvg(svg, grund, muster) {
     if (xtOk("tray")) c.drawImage(xtI.tray, 0, 0);
     xtSlotKinds().forEach(function (k, i) {
       var s = XT.slots[i];
-      if (k === ">") { xtTxt(">", s[0] - 2, s[1] + 1, "#ffe8c0"); return; }
+      if (k === ">") { c.fillStyle = "#3a2414"; c.fillRect(s[0] - 3, s[1] - 1, 6, 9); for (var q = 0; q < 4; q++) { c.fillStyle = "#fff0c8"; c.fillRect(s[0] - 2 + q, s[1] + q, 1, 7 - q * 2); } return; }
       var n = xtFree(k); c.globalAlpha = n > 0 ? 1 : .35;
       if (k === "star") { if (xtOk("star")) c.drawImage(xtI.star, s[0] - 8, s[1] - 4); } else xtOrn(k, s[0], s[1] + 1, now, 0);
       c.globalAlpha = 1;
