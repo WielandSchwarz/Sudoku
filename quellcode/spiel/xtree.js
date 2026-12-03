@@ -146,8 +146,17 @@
     var c = xtRc, X = xtState(), t = Math.floor(Date.now() / 700);
     c.clearRect(0, 0, 44, 72); c.drawImage(xtI.rtree, 0, 0);
     if (X.lights) XT.rbulbs.forEach(function (b, i) { if ((t + i) % 4) { c.fillStyle = XT.bulbcol[b[2]]; c.fillRect(b[0], b[1], 1, 1); } });
-    XT.rhooks.forEach(function (h, i) { var k = X.hooks[i]; if (!k) return; c.fillStyle = XT.rcol[k]; c.fillRect(h[0], h[1], 2, 2); c.fillStyle = "#3a2414"; c.fillRect(h[0], h[1] + 2, 2, 1); if (/red|gold|blue|silver|green|pink/.test(k)) { c.fillStyle = "#ffffff"; c.fillRect(h[0], h[1], 1, 1); } if (k === "candle" && t % 2) { c.fillStyle = "#ffd84a"; c.fillRect(h[0], h[1] - 1, 1, 1); } });
-    if (X.star) { c.fillStyle = "#3a2414"; c.fillRect(20, 2, 5, 5); c.fillStyle = "#f8d040"; c.fillRect(21, 2, 3, 5); c.fillRect(20, 3, 5, 3); c.fillStyle = "#fff6c8"; c.fillRect(21, 3, 1, 1); }
+    XT.rhooks.forEach(function (h, i) {       // every ornament from the close-up as a tiny version on the same spot
+      var k = X.hooks[i]; if (!k) return; var x = h[0], y = h[1], col = XT.rcol[k];
+      function px(dx, dy, cc) { c.fillStyle = cc; c.fillRect(x + dx, y + dy, 1, 1); }
+      if (/red|gold|blue|silver|green|pink/.test(k)) { c.fillStyle = col; c.fillRect(x - 1, y, 3, 2); c.fillRect(x, y - 1, 1, 4); px(-1, 0, "#ffffff"); px(0, 2, "#3a2414"); px(0, -2, "#e8c860"); }
+      else if (k === "straw" || k === "ginger") { c.fillStyle = col; c.fillRect(x - 1, y, 3, 1); c.fillRect(x, y - 1, 1, 3); if (k === "straw") px(0, 0, "#c83a30"); }
+      else if (k === "candle") { c.fillStyle = col; c.fillRect(x, y - 1, 1, 3); px(0, 2, "#e8b840"); if (t % 2) px(0, -2, "#ffd84a"); else px(0, -2, "#fff6c8"); }
+      else if (k === "bell") { c.fillStyle = col; c.fillRect(x - 1, y, 3, 2); px(0, -1, col); px(0, 2, "#a8782a"); }
+      else if (k === "lantern") { px(0, -1, "#3a3a48"); c.fillStyle = col; c.fillRect(x, y, 2, 2); px(0, 2, "#3a3a48"); px(1, 2, "#3a3a48"); }
+      else { c.fillStyle = col; c.fillRect(x - 1, y, 3, 2); px(1, -1, col); }
+    });
+    if (X.star) { [[2, 0], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [1, 3], [2, 3], [3, 3], [1, 4], [3, 4]].forEach(function (q) { c.fillStyle = q[0] === 1 && q[1] < 3 ? "#fff0a0" : "#f8d040"; c.fillRect(20 + q[0], 1 + q[1], 1, 1); }); }
   }
   function xtRoomSync() {
     var slot = document.getElementById("slot-plant"); if (!slot) return;

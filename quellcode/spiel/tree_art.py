@@ -117,7 +117,7 @@ OUT['bg'], bgim = png(bg); OUT['win'] = [WX0 + 2, WY0 + 2, WX1 - 2, WY1 - 8]
 # ---------------- the tree (with the bead garland), hooks and bulb spots
 TC = 90
 GREENS = ['#173a22', '#1f4a2a', '#285a32', '#30693a', '#3a7a44', '#4a8c50', '#5ea05e', '#7ab872']
-tiers = [(14, 32, 14), (25, 48, 23), (39, 64, 32), (53, 80, 41), (67, 95, 49), (81, 106, 55)]
+tiers = [(14, 32, 14), (25, 48, 23), (39, 64, 32), (53, 80, 41), (67, 95, 49), (81, 112, 55)]   # the lowest tier hangs well over the basket rim
 tree = G(W, H)
 for (t0, t1, hw) in reversed(tiers):
     for y in range(t0, t1):
@@ -139,7 +139,6 @@ for (t0, t1, hw) in tiers[:-1]:
     for x in range(int(TC - hw), int(TC + hw) + 1):
         for yy in (t1 + 2, t1 + 3):
             if tree.p[yy][x] in GREENS[2:]: tree.p[yy][x] = GREENS[0]
-tree.rect(TC - 3, 106, TC + 3, 110, '#6a3a20'); tree.rect(TC - 3, 106, TC - 2, 110, '#8a5430')
 tree.outline(K)
 def stand(l):
     l.poly([(TC - 15, 108), (TC + 15, 108), (TC + 12, 120), (TC - 12, 120)], '#c8a070')
@@ -266,7 +265,7 @@ for nm, face in (('ham', WP.FACE('happy', 'smile', 'down')), ('ham_up', WP.FACE(
 OUT['hambox'] = [130, 72, 178, 118]
 
 # ---------------- the small tree in the room (replaces the plant): 44 x 70, plus where its decorations go
-rt = G(44, 72); rtiers = [(8, 20, 8), (15, 31, 13), (24, 42, 17), (33, 53, 21), (42, 62, 22)]
+rt = G(44, 72); rtiers = [(8, 20, 8), (15, 31, 13), (24, 42, 17), (33, 53, 21), (42, 67, 22)]
 for (t0, t1, hw) in reversed(rtiers):
     for y in range(t0, t1):
         f = (y - t0) / (t1 - t0); w = hw * (.12 + .88 * f ** .75)
@@ -276,7 +275,7 @@ for (t0, t1, hw) in reversed(rtiers):
             if y > t1 - 3: shade -= 1.5
             rt.p[y][x] = GREENS[int(max(0, min(7, shade + rnd.random() * .7)))]
     for x in range(int(22 - hw), int(22 + hw) + 1, 3): rt.put(x, t1, GREENS[1])
-rt.rect(20, 62, 24, 64, '#6a3a20'); rt.outline(K)
+rt.outline(K)
 pot = lay(lambda l: (l.poly([(12, 64), (32, 64), (30, 71), (14, 71)], '#c8a070'), l.rect(12, 64, 32, 65, '#e8c890'), l.rect(18, 64, 26, 65, '#c8463c')), 44, 72)
 stamp(pot, rt); rt = pot
 for (x0, y0, x1, y1) in ((16, 18, 28, 21), (12, 29, 32, 34), (8, 40, 36, 46), (4, 51, 40, 57)):
@@ -286,7 +285,7 @@ for (x0, y0, x1, y1) in ((16, 18, 28, 21), (12, 29, 32, 34), (8, 40, 36, 46), (4
 OUT['rtree'], rim = png(rt)
 # map the close-up hooks onto the small tree (same tiers, smaller)
 def rmap(x, y):
-    return [round(22 + (x - TC) * 22 / 55), round(8 + (y - 14) * 54 / 92)]
+    return [round(22 + (x - TC) * 22 / 55), round(8 + (y - 14) * 59 / 98)]
 OUT['rhooks'] = [rmap(x, y) for x, y in hooks]; OUT['rbulbs'] = [rmap(x, y) + [c] for x, y, c in bulbs][::2]
 OUT['rcol'] = {'red': '#e2382e', 'gold': '#f0b828', 'blue': '#3e7ad8', 'silver': '#d8dce8', 'green': '#3e9a5a', 'pink': '#e05aa8', 'straw': '#f0d888', 'cone': '#a86a30', 'bell': '#f8d040',
                'ginger': '#c8803a', 'bird': '#f4ece0', 'candle': '#f8f0e0', 'lantern': '#ffd870'}

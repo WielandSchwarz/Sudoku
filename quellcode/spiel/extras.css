@@ -548,3 +548,4 @@
 .xt-room[hidden] { display: none; }
 .xt-room canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
 .xt-cv { touch-action: none; }
+.xt-pop .adv-cap { top: auto; bottom: 23%; }
