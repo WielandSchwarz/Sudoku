@@ -150,7 +150,7 @@ def stand(l):
         for y in range(109, 120):
             if l.p[y][x] and (y // 3) % 2: l.p[y][x] = '#a8804a'
     l.rect(TC - 16, 107, TC + 16, 109, '#e8c890'); l.rect(TC - 6, 107, TC + 6, 109, '#c8463c')
-stamp(tree, lay(stand))
+st_ = lay(stand); stamp(st_, tree); tree = st_      # the basket sits behind: the lowest branches hang over its rim
 def drape(x0, y0, x1, y1, sag):
     return [(int(x0 + (x1 - x0) * i / 40), int(y0 + (y1 - y0) * i / 40 + sag * math.sin(i / 40 * math.pi))) for i in range(41)]
 for (x0, y0, x1, y1, sag) in ((76, 36, 106, 41, 4), (66, 54, 116, 60, 6), (58, 72, 124, 79, 7), (52, 90, 130, 96, 7)):
@@ -278,7 +278,7 @@ for (t0, t1, hw) in reversed(rtiers):
     for x in range(int(22 - hw), int(22 + hw) + 1, 3): rt.put(x, t1, GREENS[1])
 rt.rect(20, 62, 24, 64, '#6a3a20'); rt.outline(K)
 pot = lay(lambda l: (l.poly([(12, 64), (32, 64), (30, 71), (14, 71)], '#c8a070'), l.rect(12, 64, 32, 65, '#e8c890'), l.rect(18, 64, 26, 65, '#c8463c')), 44, 72)
-stamp(rt, pot)
+stamp(pot, rt); rt = pot
 for (x0, y0, x1, y1) in ((16, 18, 28, 21), (12, 29, 32, 34), (8, 40, 36, 46), (4, 51, 40, 57)):
     for i in range(0, x1 - x0 + 1, 2):
         x = x0 + i; y = y0 + (y1 - y0) * i // (x1 - x0) + int(1.5 * math.sin(i / (x1 - x0) * math.pi))
