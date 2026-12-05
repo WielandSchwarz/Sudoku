@@ -309,8 +309,8 @@
     say(N() + " ist im Garten.");
     await walkTo(GSPOT.home.x, GSPOT.home.y);
     front({ eyes: "happy", mouth: "grin", paws: "up", blush: true }); pulse("bighop", 620); await wait(650);
-    // every trip outside starts with a visitor; after that the normal timer runs
-    setTimeout(function () { if (place2 === "garden" && !s.asleep) spawnVisitor(true); }, 800);
+    // a visitor greets you on arrival only one time in ten; after that the normal timer runs
+    setTimeout(function () { if (place2 === "garden" && !s.asleep && Math.random() < 0.1) spawnVisitor(true); }, 800);
   }
   async function goInsideSeq() {
     if (place2 !== "garden") return;

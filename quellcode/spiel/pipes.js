@@ -513,7 +513,8 @@
   // ---------------------------------------------------------------- the workbench in the garden, left of the beehive
   var RPB = { x: 30, b: 92, w: 24, h: 17 };
   var rpBtn = lBtn("l-gobj rp-bench", gardenEl, svgOf(/*BENCHART*/, RPB.w, RPB.h), "Werkbank");
-  function rpLayout() { pos(rpBtn, RPB.x, RPB.b - RPB.h, RPB.w); rpBtn.style.zIndex = RPB.b; }
+  rpBtn.remove();   // the workbench is gone from the garden; the puzzle now only starts at the wash basin in the bath
+  function rpLayout() { }
   var _rp_layoutGarden = layoutGarden; layoutGarden = function () { _rp_layoutGarden(); rpLayout(); };
   async function rpSeq() {
     await walkTo(RPB.x + RPB.w / 2 - 4, 104);

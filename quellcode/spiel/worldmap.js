@@ -92,7 +92,7 @@
     if (k === "garden") {
       showPlace("garden"); H.scale = HS; moveTo(GSPOT.home.x, GSPOT.home.y, 0); front({ eyes: "happy", mouth: "grin", paws: "up", blush: true }); fadeX(true);
       say(N() + " ist im Garten."); pulse("bighop", 620); await wait(650);
-      setTimeout(function () { if (place2 === "garden" && !s.asleep) spawnVisitor(true); }, 800);
+      setTimeout(function () { if (place2 === "garden" && !s.asleep && Math.random() < 0.1) spawnVisitor(true); }, 800);
     } else if (k === "pond") {
       showPlace("pond"); moveTo(PSPOT.home.x, PSPOT.home.y, 0); front({ eyes: "happy", mouth: "smile" }); fadeX(true);
       say(N() + " ist am See."); await nibbleNose(4);
