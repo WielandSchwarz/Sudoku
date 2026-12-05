@@ -42,7 +42,7 @@
     catchUpQuiet();
     return { v: 1, name: s.name, born: s.born, t: s.t, food: Math.round(s.food * 10) / 10, energy: Math.round(s.energy * 10) / 10, love: Math.round(s.love * 10) / 10, fun: Math.round(s.fun * 10) / 10,
       asleep: !!s.asleep, selfcare: !!s.selfcare, treats: s.treats, owned: home.owned, placed: home.placed, pending: home.pending, pos: home.pos, scarf: home.scarf, kitchen: home.kitchen, bedroom: home.bedroom, houseStyle: home.houseStyle, canopy: home.canopy, life: home.life, sleepAt: home.sleepAt === "bed" ? "bed" : "chair",
-      garden: { plots: garden.plots, seeds: garden.seeds, harvest: garden.harvest, snow: garden.snow, snowLv: garden.snowLv, snowSeen: !!garden.snowSeen, lastVisit: garden.lastVisit || 0, t: garden.t, friends: garden.friends || {}, advent: garden.advent, easter: garden.easter, xmas: garden.xmas }, words: window.WordsGame ? window.WordsGame.exportState() : undefined, tiles: window.TilesGame ? window.TilesGame.exportState() : undefined };
+      garden: { plots: garden.plots, seeds: garden.seeds, harvest: garden.harvest, snow: garden.snow, snowLv: garden.snowLv, snowSeen: !!garden.snowSeen, lastVisit: garden.lastVisit || 0, t: garden.t, friends: garden.friends || {}, advent: garden.advent, easter: garden.easter, xmas: garden.xmas, xtree: garden.xtree }, words: window.WordsGame ? window.WordsGame.exportState() : undefined, tiles: window.TilesGame ? window.TilesGame.exportState() : undefined };
   }
   function importState(o) {
     if (!o || typeof o !== "object") return;
@@ -63,7 +63,7 @@
     if (typeof o.canopy === "number") { home.canopy = o.canopy; if (typeof renderBedroomArt === "function") renderBedroomArt(); }
     if (o.kitchen && typeof o.kitchen === "object") { for (var kk in o.kitchen) if (typeof o.kitchen[kk] === "number") home.kitchen[kk] = o.kitchen[kk]; if (typeof renderKitchenArt === "function") renderKitchenArt(); }
     if (o.garden && typeof o.garden === "object") {
-      ["plots", "seeds", "harvest", "snowLv", "friends", "advent", "easter", "xmas"].forEach(function (k) { if (o.garden[k]) garden[k] = o.garden[k]; });
+      ["plots", "seeds", "harvest", "snowLv", "friends", "advent", "easter", "xmas", "xtree"].forEach(function (k) { if (o.garden[k]) garden[k] = o.garden[k]; });
       ["snow", "lastVisit", "t"].forEach(function (k) { if (typeof o.garden[k] === "number") garden[k] = o.garden[k]; });
       garden.snowSeen = !!o.garden.snowSeen;
       Object.keys(CROPS).concat(typeof DISHES === "object" ? Object.keys(DISHES) : [], ["nut"]).forEach(function (c) {
@@ -121,7 +121,7 @@
   }
   function sig() {
     var plots = garden.plots.map(function (p) { return p ? [p.crop, p.wetUntil || 0] : null; });
-    return JSON.stringify([s.name, s.treats, home.owned, home.placed, home.pending, home.pos, home.scarf, home.kitchen, home.bedroom, home.houseStyle, home.canopy, home.sleepAt, JSON.stringify(home.life || 0), plots, garden.seeds, garden.harvest, garden.snowLv, garden.snow, garden.lastVisit, garden.friends, garden.advent, garden.easter, garden.xmas, window.WordsGame ? window.WordsGame.sig() : "", window.TilesGame ? window.TilesGame.sig() : ""]);
+    return JSON.stringify([s.name, s.treats, home.owned, home.placed, home.pending, home.pos, home.scarf, home.kitchen, home.bedroom, home.houseStyle, home.canopy, home.sleepAt, JSON.stringify(home.life || 0), plots, garden.seeds, garden.harvest, garden.snowLv, garden.snow, garden.lastVisit, garden.friends, garden.advent, garden.easter, garden.xmas, garden.xtree, window.WordsGame ? window.WordsGame.sig() : "", window.TilesGame ? window.TilesGame.sig() : ""]);
   }
   var lastSig = null, lastPSig = null, lastNeeds = null;
   function needsNow() { return { food: s.food, energy: s.energy, love: s.love, fun: s.fun, asleep: s.asleep }; }
