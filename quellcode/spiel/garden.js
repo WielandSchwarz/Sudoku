@@ -710,7 +710,7 @@
   function scarfCol() { return SCARF.filter(function (c) { return c[0] === home.scarf; })[0] || SCARF[0]; }
   function renderScarfBtn() {
     var btn = document.getElementById("scarf-btn"); if (!btn) return;
-    btn.hidden = !outfitOn(); if (btn.hidden) document.getElementById("scarf-pop").hidden = true;
+    btn.hidden = true; document.getElementById("scarf-pop").hidden = true;   // the colour picker is gone; the scarf keeps its last colour
     var c = scarfCol();
     btn.innerHTML = '<svg viewBox="0 0 12 10" aria-hidden="true"><path fill="#3a2414" d="M1 1h10v1h1v3h-1v1h-3v4h-4v-4h-3v-1h-1v-3h1z"/><path fill="' + c[2] + '" d="M2 2h8v3h-3v4h-2v-4h-3z"/><path fill="' + c[3] + '" d="M2 4h8v1h-3v1h-2v-1h-3zM5 8h2v1h-2z"/><path fill="#fff4e6" d="M3 2h1v1h-1zM7 2h1v1h-1z"/></svg>';
     btn.setAttribute("aria-label", "Schalfarbe: " + c[1]);
