@@ -3273,7 +3273,7 @@ html.bs-on, html.bs-on body { height: 100%; overflow: hidden; }
       </span>
       <span class="switch"><input type="checkbox" id="opt-autonotes" checked><span class="track"></span></span>
     </label>
-    <p class="opt-version">Version 139 · 05.12.2026</p>
+    <p class="opt-version">Version 140 · 06.12.2026</p>
   </div>
 
   <div class="mode-row">
@@ -4753,8 +4753,8 @@ window.__EXTRAS = true;
     say(N() + " ist im Garten.");
     await walkTo(GSPOT.home.x, GSPOT.home.y);
     front({ eyes: "happy", mouth: "grin", paws: "up", blush: true }); pulse("bighop", 620); await wait(650);
-    // every trip outside starts with a visitor; after that the normal timer runs
-    setTimeout(function () { if (place2 === "garden" && !s.asleep) spawnVisitor(true); }, 800);
+    // a visitor greets you on arrival only one time in ten; after that the normal timer runs
+    setTimeout(function () { if (place2 === "garden" && !s.asleep && Math.random() < 0.1) spawnVisitor(true); }, 800);
   }
   async function goInsideSeq() {
     if (place2 !== "garden") return;
@@ -5154,7 +5154,7 @@ window.__EXTRAS = true;
   function scarfCol() { return SCARF.filter(function (c) { return c[0] === home.scarf; })[0] || SCARF[0]; }
   function renderScarfBtn() {
     var btn = document.getElementById("scarf-btn"); if (!btn) return;
-    btn.hidden = !outfitOn(); if (btn.hidden) document.getElementById("scarf-pop").hidden = true;
+    btn.hidden = true; document.getElementById("scarf-pop").hidden = true;   // the colour picker is gone; the scarf keeps its last colour
     var c = scarfCol();
     btn.innerHTML = '<svg viewBox="0 0 12 10" aria-hidden="true"><path fill="#3a2414" d="M1 1h10v1h1v3h-1v1h-3v4h-4v-4h-3v-1h-1v-3h1z"/><path fill="' + c[2] + '" d="M2 2h8v3h-3v4h-2v-4h-3z"/><path fill="' + c[3] + '" d="M2 4h8v1h-3v1h-2v-1h-3zM5 8h2v1h-2z"/><path fill="#fff4e6" d="M3 2h1v1h-1zM7 2h1v1h-1z"/></svg>';
     btn.setAttribute("aria-label", "Schalfarbe: " + c[1]);
@@ -15624,7 +15624,7 @@ window.__EXTRAS = true;
     if (k === "garden") {
       showPlace("garden"); H.scale = HS; moveTo(GSPOT.home.x, GSPOT.home.y, 0); front({ eyes: "happy", mouth: "grin", paws: "up", blush: true }); fadeX(true);
       say(N() + " ist im Garten."); pulse("bighop", 620); await wait(650);
-      setTimeout(function () { if (place2 === "garden" && !s.asleep) spawnVisitor(true); }, 800);
+      setTimeout(function () { if (place2 === "garden" && !s.asleep && Math.random() < 0.1) spawnVisitor(true); }, 800);
     } else if (k === "pond") {
       showPlace("pond"); moveTo(PSPOT.home.x, PSPOT.home.y, 0); front({ eyes: "happy", mouth: "smile" }); fadeX(true);
       say(N() + " ist am See."); await nibbleNose(4);
@@ -25921,7 +25921,8 @@ function obstsalatBoard(SYNC_URL, getAccount, getHamsterName) {
   // ---------------------------------------------------------------- the workbench in the garden, left of the beehive
   var RPB = { x: 30, b: 92, w: 24, h: 17 };
   var rpBtn = lBtn("l-gobj rp-bench", gardenEl, svgOf("<rect x=\"3\" y=\"1\" width=\"9\" height=\"1\" fill=\"#3a2414\"/><rect x=\"3\" y=\"2\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"4\" y=\"2\" width=\"6\" height=\"1\" fill=\"#e8a070\"/><rect x=\"10\" y=\"2\" width=\"1\" height=\"1\" fill=\"#c8794a\"/><rect x=\"11\" y=\"2\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"19\" y=\"2\" width=\"4\" height=\"1\" fill=\"#3a2414\"/><rect x=\"3\" y=\"3\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"4\" y=\"3\" width=\"5\" height=\"1\" fill=\"#a85a34\"/><rect x=\"9\" y=\"3\" width=\"1\" height=\"1\" fill=\"#e8a070\"/><rect x=\"10\" y=\"3\" width=\"1\" height=\"1\" fill=\"#a85a34\"/><rect x=\"11\" y=\"3\" width=\"3\" height=\"1\" fill=\"#3a2414\"/><rect x=\"19\" y=\"3\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"20\" y=\"3\" width=\"2\" height=\"1\" fill=\"#b4b4ac\"/><rect x=\"22\" y=\"3\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"3\" y=\"4\" width=\"6\" height=\"1\" fill=\"#3a2414\"/><rect x=\"9\" y=\"4\" width=\"1\" height=\"1\" fill=\"#e8a070\"/><rect x=\"10\" y=\"4\" width=\"1\" height=\"1\" fill=\"#a85a34\"/><rect x=\"11\" y=\"4\" width=\"3\" height=\"1\" fill=\"#3a2414\"/><rect x=\"14\" y=\"4\" width=\"2\" height=\"1\" fill=\"#b4b4ac\"/><rect x=\"16\" y=\"4\" width=\"4\" height=\"1\" fill=\"#3a2414\"/><rect x=\"20\" y=\"4\" width=\"2\" height=\"1\" fill=\"#8a8a84\"/><rect x=\"22\" y=\"4\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"8\" y=\"5\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"9\" y=\"5\" width=\"1\" height=\"1\" fill=\"#e8a070\"/><rect x=\"10\" y=\"5\" width=\"1\" height=\"1\" fill=\"#a85a34\"/><rect x=\"11\" y=\"5\" width=\"6\" height=\"1\" fill=\"#3a2414\"/><rect x=\"19\" y=\"5\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"20\" y=\"5\" width=\"2\" height=\"1\" fill=\"#8a8a84\"/><rect x=\"22\" y=\"5\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"0\" y=\"6\" width=\"24\" height=\"1\" fill=\"#3a2414\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"1\" y=\"7\" width=\"22\" height=\"1\" fill=\"#d09a5a\"/><rect x=\"23\" y=\"7\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"0\" y=\"8\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"1\" y=\"8\" width=\"22\" height=\"1\" fill=\"#b8844c\"/><rect x=\"23\" y=\"8\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"0\" y=\"9\" width=\"24\" height=\"1\" fill=\"#3a2414\"/><rect x=\"2\" y=\"10\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"3\" y=\"10\" width=\"1\" height=\"1\" fill=\"#a87444\"/><rect x=\"4\" y=\"10\" width=\"1\" height=\"1\" fill=\"#8a5a34\"/><rect x=\"5\" y=\"10\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"18\" y=\"10\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"19\" y=\"10\" width=\"1\" height=\"1\" fill=\"#a87444\"/><rect x=\"20\" y=\"10\" width=\"1\" height=\"1\" fill=\"#8a5a34\"/><rect x=\"21\" y=\"10\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"2\" y=\"11\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"3\" y=\"11\" width=\"1\" height=\"1\" fill=\"#a87444\"/><rect x=\"4\" y=\"11\" width=\"1\" height=\"1\" fill=\"#8a5a34\"/><rect x=\"5\" y=\"11\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"18\" y=\"11\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"19\" y=\"11\" width=\"1\" height=\"1\" fill=\"#a87444\"/><rect x=\"20\" y=\"11\" width=\"1\" height=\"1\" fill=\"#8a5a34\"/><rect x=\"21\" y=\"11\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"2\" y=\"12\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"3\" y=\"12\" width=\"1\" height=\"1\" fill=\"#a87444\"/><rect x=\"4\" y=\"12\" width=\"1\" height=\"1\" fill=\"#8a5a34\"/><rect x=\"5\" y=\"12\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"18\" y=\"12\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"19\" y=\"12\" width=\"1\" height=\"1\" fill=\"#a87444\"/><rect x=\"20\" y=\"12\" width=\"1\" height=\"1\" fill=\"#8a5a34\"/><rect x=\"21\" y=\"12\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"2\" y=\"13\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"3\" y=\"13\" width=\"1\" height=\"1\" fill=\"#a87444\"/><rect x=\"4\" y=\"13\" width=\"1\" height=\"1\" fill=\"#8a5a34\"/><rect x=\"5\" y=\"13\" width=\"14\" height=\"1\" fill=\"#7a4a26\"/><rect x=\"19\" y=\"13\" width=\"1\" height=\"1\" fill=\"#a87444\"/><rect x=\"20\" y=\"13\" width=\"1\" height=\"1\" fill=\"#8a5a34\"/><rect x=\"21\" y=\"13\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"2\" y=\"14\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"3\" y=\"14\" width=\"1\" height=\"1\" fill=\"#a87444\"/><rect x=\"4\" y=\"14\" width=\"1\" height=\"1\" fill=\"#8a5a34\"/><rect x=\"5\" y=\"14\" width=\"14\" height=\"1\" fill=\"#3a2414\"/><rect x=\"19\" y=\"14\" width=\"1\" height=\"1\" fill=\"#a87444\"/><rect x=\"20\" y=\"14\" width=\"1\" height=\"1\" fill=\"#8a5a34\"/><rect x=\"21\" y=\"14\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"2\" y=\"15\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"3\" y=\"15\" width=\"1\" height=\"1\" fill=\"#a87444\"/><rect x=\"4\" y=\"15\" width=\"1\" height=\"1\" fill=\"#8a5a34\"/><rect x=\"5\" y=\"15\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"18\" y=\"15\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"19\" y=\"15\" width=\"1\" height=\"1\" fill=\"#a87444\"/><rect x=\"20\" y=\"15\" width=\"1\" height=\"1\" fill=\"#8a5a34\"/><rect x=\"21\" y=\"15\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"2\" y=\"16\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"3\" y=\"16\" width=\"1\" height=\"1\" fill=\"#a87444\"/><rect x=\"4\" y=\"16\" width=\"1\" height=\"1\" fill=\"#8a5a34\"/><rect x=\"5\" y=\"16\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"18\" y=\"16\" width=\"1\" height=\"1\" fill=\"#3a2414\"/><rect x=\"19\" y=\"16\" width=\"1\" height=\"1\" fill=\"#a87444\"/><rect x=\"20\" y=\"16\" width=\"1\" height=\"1\" fill=\"#8a5a34\"/><rect x=\"21\" y=\"16\" width=\"1\" height=\"1\" fill=\"#3a2414\"/>", RPB.w, RPB.h), "Werkbank");
-  function rpLayout() { pos(rpBtn, RPB.x, RPB.b - RPB.h, RPB.w); rpBtn.style.zIndex = RPB.b; }
+  rpBtn.remove();   // the workbench is gone from the garden; the puzzle now only starts at the wash basin in the bath
+  function rpLayout() { }
   var _rp_layoutGarden = layoutGarden; layoutGarden = function () { _rp_layoutGarden(); rpLayout(); };
   async function rpSeq() {
     await walkTo(RPB.x + RPB.w / 2 - 4, 104);
