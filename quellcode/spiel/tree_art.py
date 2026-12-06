@@ -104,7 +104,7 @@ def rug(l):
                 elif r > .55 and r <= .7: c = '#f4ece0' if (x // 3 + y // 2) % 2 else '#a8302a'
                 elif r < .2: c = '#3e7a44'
                 l.put(x, y, c)
-for f in (window, gramophone, bookshelf, garland, rug): stamp(bg, lay(f))
+for f in (window, garland, rug): stamp(bg, lay(f))   # gramophone and bookshelf are the real furniture, drawn by the game
 for x in range(2, W, 6):
     y = int(3 + 3 * math.sin(x / 11)) + 2; c = ('#ffd84a', '#ff8a8a', '#a8e8ff', '#c8ff9a')[(x // 6) % 4]
     bg.put(x, y, c); bg.put(x, y + 1, c)
@@ -258,8 +258,8 @@ def tray(l):
     l.rect(2, 121, 177, 121, '#a8683c')
 OUT['tray'], _ = png(lay(tray)); OUT['slots'] = [[13 + i * 19, 124] for i in range(9)]
 def switch(l):   # the switch for the fairy lights, on the wall next to the bookshelf
-    l.rect(140, 44, 146, 52, '#f4ece0'); l.rect(142, 46, 144, 50, '#d8ccb8')
-OUT['switch'], _ = png(lay(switch)); OUT['switchbox'] = [139, 43, 147, 53]
+    l.rect(8, 16, 14, 24, '#f4ece0'); l.rect(10, 18, 12, 22, '#d8ccb8')
+OUT['switch'], _ = png(lay(switch)); OUT['switchbox'] = [6, 14, 16, 26]
 for nm, face in (('ham', WP.FACE('happy', 'smile', 'down')), ('ham_up', WP.FACE('happy', 'grin', 'up')), ('ham_wow', WP.FACE('wide', 'open', 'up'))):
     hg = G(W, H); WP.ham(hg, 154, 118, face); OUT[nm], _ = png(hg)
 OUT['hambox'] = [130, 72, 178, 118]

@@ -40,6 +40,14 @@
     xtC.drawImage(xtI["o_" + k], x - 6 + dx, y - 3);
     if (k === "candle") { var f = Math.floor(now / 140) % 3; xtC.fillStyle = "#ffd84a"; xtC.fillRect(x + dx, y - 3, 1, 2); xtC.fillStyle = f ? "#fff6c8" : "#ffb030"; xtC.fillRect(x + dx, y - 4 + (f === 2 ? 1 : 0), 1, 1); }
   }
+  // the real gramophone and bookshelf from the room, as they are placed right now (same pixel size as everywhere)
+  var xtFurnC = {};
+  function xtFurn(cat) {
+    var id = home.placed[cat], it = id && typeof item === "function" ? item(cat, id) : null; if (!it) return null;
+    var k = cat + ":" + id;
+    if (!xtFurnC[k]) { var im = new Image(); im.src = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + it.w + ' ' + it.h + '" width="' + it.w + '" height="' + it.h + '" shape-rendering="crispEdges">' + it.svg + '</svg>'); xtFurnC[k] = { im: im, w: it.w, h: it.h }; }
+    var f = xtFurnC[k]; return f.im.complete && f.im.naturalWidth > 0 ? f : null;
+  }
   function xtSlotKinds() { var ks = xtTrayKinds(); if (ks.length <= 9) return ks; var pg = ks.slice(xtPage * 8, xtPage * 8 + 8); if (pg.length === 0) { xtPage = 0; pg = ks.slice(0, 8); } return pg.concat([">"]); }
   function xtDraw(now) {
     if (!xtEl || xtEl.hidden) return;
@@ -47,6 +55,9 @@
     if (xtOk("bg")) c.drawImage(xtI.bg, 0, 0);
     var w = XT.win; c.fillStyle = "#ffffff";
     xtSnow.forEach(function (f) { f.y += f.v; if (f.y > 1) { f.y = 0; f.x = Math.random(); } var x = Math.round(w[0] + f.x * (w[2] - w[0]) + Math.sin(now / 800 + f.d)), y = Math.round(w[1] + f.y * (w[3] - w[1])); c.fillRect(x, y, 1, 1); });
+    var fg = xtFurn("gram"), fs = xtFurn("shelf");
+    if (fg) c.drawImage(fg.im, 2, 104 - fg.h, fg.w, fg.h);
+    if (fs) c.drawImage(fs.im, 186 - fs.w, 104 - fs.h, fs.w, fs.h);
     if (xtOk("tree")) c.drawImage(xtI.tree, 0, 0);
     if (X.lights) XT.bulbs.forEach(function (b, i) {
       var on = (Math.floor(now / 700) + i) % 5 !== 0;
