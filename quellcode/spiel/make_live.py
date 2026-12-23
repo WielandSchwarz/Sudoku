@@ -1,6 +1,6 @@
 # Live build without the plain sudoku source: take the current live app and swap in the freshly built hamster (css, markup, script).
 import re, json, os, sys
-D = '/tmp/claude-0/-home-claude/c2f4144c-e47f-55b9-ac0f-58d21a2c6cc1/scratchpad/ham2/'
+D = '/home/claude/work/ham2/'
 H = '/home/claude/'
 BASE = sys.argv[1]                       # the current live artifact page (as saved by the artifact service)
 VERSION = os.environ.get('APPVERSION'); DATE = os.environ.get('APPDATE')
@@ -29,6 +29,12 @@ src = src[:a] + new_html + src[b:]
 a = src.index('<div class="app" id="app" hidden>'); sa = src.index('<script>\n', a) + len('<script>\n'); sb = src.index('\n</script>\n<script>\n(function () {', sa)
 assert src[sa:sa + 60].split('\n')[0] == js[:60].split('\n')[0], (src[sa:sa + 80], js[:80])
 src = src[:sa] + js + src[sb:]
+# 3b) Sudoku: a new puzzle keeps the chosen type; an unknown type (a stray value from an old save) falls back to the type of the current game
+for a, b in (('var kind = pendingKind;', 'var kind = pendingKind === "killer" || pendingKind === "classic" ? pendingKind : (game && game.kind) || "classic"; pendingKind = kind;'),
+             ('if (s.pendingKind) pendingKind = s.pendingKind;', 'if (s.pendingKind === "killer" || s.pendingKind === "classic") pendingKind = s.pendingKind; else if (s.game && s.game.kind) pendingKind = s.game.kind;'),
+             ('pendingKind = s.pendingKind || "classic";', 'pendingKind = s.pendingKind === "killer" || s.pendingKind === "classic" ? s.pendingKind : (game && game.kind) || "classic";')):
+    if a in src: src = src.replace(a, b, 1)
+    else: assert b in src, a
 # 4) version
 src = re.sub(r'<p class="opt-version">Version \d+ · [0-9.]+</p>', '<p class="opt-version">Version ' + VERSION + ' · ' + DATE + '</p>', src, 1)
 open(H + 'sudoku.html', 'w').write(src)

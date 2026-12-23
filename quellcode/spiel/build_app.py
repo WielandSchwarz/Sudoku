@@ -2,7 +2,7 @@
 Input: the built mockup (hamster-preview.html, made by build.py) and /home/claude/sudoku.src.html (the plain sudoku app).
 Output: /home/claude/sudoku.html (artifact source), pwa/index.html and Sudoku-offline.html."""
 import re, json, os, subprocess
-D = '/tmp/claude-0/-home-claude/c2f4144c-e47f-55b9-ac0f-58d21a2c6cc1/scratchpad/ham2/'
+D = '/home/claude/work/ham2/'
 H = '/home/claude/'
 VERSION = os.environ.get('APPVERSION', '77')
 DATE = '16.11.2026'

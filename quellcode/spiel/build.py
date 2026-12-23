@@ -1,5 +1,5 @@
 import re, json, os
-D='/tmp/claude-0/-home-claude/c2f4144c-e47f-55b9-ac0f-58d21a2c6cc1/scratchpad/ham2/'
+D='/home/claude/work/ham2/'
 _IC=json.load(open(D+'../mock2/icons.json'))
 def _WDX():
     w=json.load(open(D+'../wild/wilddecor.json')); w['art']['nut']['svg']=_half('nut')

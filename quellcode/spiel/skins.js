@@ -37,13 +37,16 @@
       // the picker at the bottom
       '.skin-row{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 0 6px}' +
       '.skin-row .skin-lbl{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}' +
-      '.skin-row .kinds{flex-wrap:wrap;justify-content:center}';
+      '.skin-row .kinds{flex-wrap:wrap;justify-content:center}' +
+      '.skin-b{font:inherit;font-size:.88rem;border:0;border-radius:999px;padding:6px 14px;background:transparent;color:var(--ink);cursor:pointer}' +
+      '.skin-b[aria-pressed="true"]{background:var(--sheet);box-shadow:0 1px 3px rgba(43,29,18,.18);font-weight:600}' +
+      'html.skin-nacht #app .skin-b{color:#fbf8ff}html.skin-nacht #app .skin-b[aria-pressed="true"]{background:#f0c040;color:#1c2450}';
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     var g = document.createElement("div"); g.className = "xm-garland"; app.insertBefore(g, app.firstChild);
     var h1 = app.querySelector("h1"); if (h1) { var hat = document.createElement("i"); hat.className = "xm-hat"; h1.appendChild(hat); }
     var bw = app.querySelector(".board-wrap"); if (bw) ["tl", "br"].forEach(function (c) { var d = document.createElement("i"); d.className = "xm-holly " + c; bw.appendChild(d); });
     var row = document.createElement("div"); row.className = "skin-row";
-    row.innerHTML = '<span class="skin-lbl">Design</span><div class="kinds" role="group" aria-label="Design">' + SK.map(function (k) { return '<button type="button" class="kind" data-skin="' + k[0] + '">' + k[1] + '</button>'; }).join("") + '</div>';
+    row.innerHTML = '<span class="skin-lbl">Design</span><div class="kinds skin-kinds" role="group" aria-label="Design">' + SK.map(function (k) { return '<button type="button" class="skin-b" data-skin="' + k[0] + '">' + k[1] + '</button>'; }).join("") + '</div>';
     app.appendChild(row);
     function apply(k) {
       SK.forEach(function (x) { root.classList.toggle("skin-" + x[0], x[0] === k && k !== "normal"); });
